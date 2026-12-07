@@ -6,7 +6,6 @@ const timeEl = document.getElementById("time");
 
 const ALL_SLOTS = ["8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "3:00 PM"];
 
-// Sample slots that are already taken, per department.
 const BOOKED = {
   "General Medicine": ["9:00 AM", "10:00 AM", "2:00 PM"],
   "Pediatrics": ["8:00 AM", "11:00 AM"],
@@ -14,7 +13,6 @@ const BOOKED = {
   "Eye Care": ["9:00 AM"]
 };
 
-// Today's date in yyyy-mm-dd, used as the earliest allowed date.
 function todayString() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -24,11 +22,10 @@ function todayString() {
 dateEl.min = todayString();
 
 function isSunday(dateString) {
-  // Adding T00:00 keeps the date in local time.
+
   return new Date(dateString + "T00:00").getDay() === 0;
 }
 
-// Automation: rebuild the time dropdown from the chosen department and date.
 function updateTimeSlots() {
   const dept = departmentEl.value;
   const date = dateEl.value;
@@ -117,7 +114,6 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  // Valid: build a reference number and show the confirmation.
   const ref = "CS-" + date.replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
   feedback.innerHTML =
     '<div class="message success"><h3>Appointment booked</h3><dl>' +

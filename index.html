@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Clinic Appointment | CareSlot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>CareSlot Clinic</h1>
+    <p>Book a check-up in under a minute. Pick a department and we show only the times that are still open.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Appointment details</h2>
+      <p class="hint">Clinic hours: Monday to Saturday, 8:00 AM to 4:00 PM. Closed on Sundays.</p>
+
+      <form id="appointment-form" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g., Maria Santos" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g., 09171234567" inputmode="numeric">
+        </div>
+
+        <div class="field">
+          <label for="department">Department</label>
+          <select id="department" name="department">
+            <option value="">Select a department</option>
+            <option value="General Medicine">General Medicine</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Dental">Dental</option>
+            <option value="Eye Care">Eye Care</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input type="date" id="date" name="date">
+        </div>
+
+        <div class="field">
+          <label for="time">Available time</label>
+          <select id="time" name="time" disabled>
+            <option value="">Choose a department and date first</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Visit type</legend>
+          <label class="choice" for="inPerson">
+            <input type="radio" id="inPerson" name="visitType" value="In-person" checked> In-person
+          </label>
+          <label class="choice" for="online">
+            <input type="radio" id="online" name="visitType" value="Online consultation"> Online consultation
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label for="reason">Reason for visit (optional)</label>
+          <textarea id="reason" name="reason" rows="3" placeholder="e.g., Yearly check-up"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Book appointment</button>
+      </form>
+
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sample page for Web Programming Laboratory Activity 3. Do not enter real medical information.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
